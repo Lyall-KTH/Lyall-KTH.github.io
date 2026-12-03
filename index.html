@@ -1,0 +1,336 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Liang Chen, Ph.D.</title>
+<meta name="description" content="Liang Chen, Ph.D. (KTH). Multiphase flow and phase change in porous media, melt infiltration, severe-accident thermal hydraulics, and thermal management.">
+<meta name="author" content="Liang Chen">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,400;8..60,600;8..60,700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#fbfaf7; --surface:#ffffff; --text:#1f2328; --muted:#5b6370; --line:#e4e1da;
+  --accent:#1d4e89; --accent-soft:#e8eff8; --tag:#f1efe9;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#14171c; --surface:#1b1f26; --text:#e6e8eb; --muted:#9aa3ae; --line:#2c323b;
+    --accent:#7fb0ea; --accent-soft:#1f2d40; --tag:#232932;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#14171c; --surface:#1b1f26; --text:#e6e8eb; --muted:#9aa3ae; --line:#2c323b;
+  --accent:#7fb0ea; --accent-soft:#1f2d40; --tag:#232932;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:64px}
+body{margin:0;background:var(--bg);color:var(--text);font:16px/1.65 "Inter",system-ui,-apple-system,"Segoe UI",sans-serif}
+a{color:var(--accent);text-decoration:none}
+a:hover{text-decoration:underline}
+h1,h2,h3{font-family:"Source Serif 4",Georgia,serif;line-height:1.25}
+
+nav{position:sticky;top:0;z-index:10;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(6px);border-bottom:1px solid var(--line)}
+nav .inner{max-width:960px;margin:0 auto;padding:0 16px;display:flex;align-items:center;gap:20px;height:52px;overflow-x:auto;scrollbar-width:none}
+nav .inner::-webkit-scrollbar{display:none}
+nav .brand{font-family:"Source Serif 4",serif;font-weight:700;color:var(--text);white-space:nowrap}
+nav .links{display:flex;gap:18px;margin-left:auto}
+nav .links a{color:var(--muted);font-size:14px;white-space:nowrap}
+nav .links a:hover{color:var(--accent);text-decoration:none}
+
+main{max-width:960px;margin:0 auto;padding:0 16px 64px}
+
+.hero{display:grid;grid-template-columns:180px 1fr;gap:40px;align-items:center;padding:56px 0 40px;border-bottom:1px solid var(--line)}
+.hero img{width:180px;height:240px;object-fit:cover;border-radius:10px;border:1px solid var(--line)}
+.hero h1{font-size:40px;margin:0 0 4px}
+.hero .role{font-size:18px;color:var(--muted);margin:0 0 16px}
+.hero p.bio{margin:0 0 18px;max-width:62ch}
+.contact{display:flex;flex-wrap:wrap;gap:8px 18px;font-size:14px}
+.contact a{display:inline-flex;align-items:center;gap:6px}
+.contact svg{width:16px;height:16px;flex:none}
+
+section{padding:40px 0 8px;border-bottom:1px solid var(--line)}
+section:last-of-type{border-bottom:none}
+h2{font-size:26px;margin:0 0 20px}
+
+.interests{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:18px 20px}
+.card h3{font-size:17px;margin:0 0 6px}
+.card p{margin:0;color:var(--muted);font-size:14.5px}
+
+.entry{display:grid;grid-template-columns:1fr auto;gap:2px 16px;margin-bottom:26px}
+.entry .title{font-weight:600}
+.entry .when{color:var(--muted);font-size:14px;white-space:nowrap;text-align:right}
+.entry .sub{grid-column:1/-1;color:var(--muted);font-size:14.5px}
+.entry ul{grid-column:1/-1;margin:8px 0 0;padding-left:20px}
+.entry li{margin-bottom:4px}
+
+.pubs h3{font-size:18px;margin:8px 0 12px}
+.pub{display:grid;grid-template-columns:44px 1fr;gap:10px;margin-bottom:16px}
+.pub .id{font-size:13px;font-weight:600;color:var(--accent);background:var(--accent-soft);border-radius:6px;height:24px;display:flex;align-items:center;justify-content:center}
+.pub .ttl{font-weight:600}
+.pub .meta{font-size:14.5px;color:var(--muted)}
+.pub .me{color:var(--text);font-weight:600;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:2px}
+
+ul.plain{padding-left:20px;margin:0 0 24px}
+ul.plain li{margin-bottom:6px}
+ul.plain .when{color:var(--muted);font-size:14px}
+
+.two{display:grid;grid-template-columns:1fr 1fr;gap:0 40px}
+.tags{display:flex;flex-wrap:wrap;gap:8px;margin:6px 0 18px}
+.tags span{background:var(--tag);border:1px solid var(--line);border-radius:999px;padding:2px 12px;font-size:13.5px}
+dl.skills dt{font-weight:600;margin-top:10px}
+dl.skills dd{margin:2px 0 0;color:var(--muted)}
+
+footer{max-width:960px;margin:0 auto;padding:24px 16px 48px;color:var(--muted);font-size:13px;border-top:1px solid var(--line)}
+
+@media (max-width:760px){
+  .hero{grid-template-columns:1fr;gap:20px;padding:32px 0 28px;text-align:left}
+  .hero img{width:120px;height:160px}
+  .hero h1{font-size:32px}
+  .interests,.two{grid-template-columns:1fr}
+  .entry{grid-template-columns:1fr}
+  .entry .when{text-align:left}
+  nav .links{gap:14px}
+}
+</style>
+</head>
+<body>
+<nav>
+  <div class="inner">
+    <a class="brand" href="#top">Liang Chen</a>
+    <div class="links">
+      <a href="#research">Research</a>
+      <a href="#experience">Experience</a>
+      <a href="#publications">Publications</a>
+      <a href="#teaching">Teaching</a>
+      <a href="#service">Service</a>
+    </div>
+  </div>
+</nav>
+
+<main id="top">
+  <header class="hero">
+    <img src="photo.jpg" alt="Portrait of Liang Chen">
+    <div>
+      <h1>Liang Chen, Ph.D.</h1>
+      <p class="role">Assistant Professor · Liaoning University of Technology, China</p>
+      <p class="bio">I study multiphase flow, phase change and heat and mass transfer in porous media. My doctoral work at KTH Royal Institute of Technology combined high-temperature experiments and numerical modelling of metallic melt infiltration for severe-accident thermal hydraulics. I now apply the same physics to reactive melt infiltration of ceramic matrix composites and to thermal management under high heat flux.</p>
+      <div class="contact">
+        <a href="mailto:tm_liang@lnut.edu.cn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>tm_liang@lnut.edu.cn</a>
+        <a href="mailto:liangche@kth.se"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>liangche@kth.se</a>
+        <a href="https://www.kth.se/profile/liangche?l=en" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg>KTH profile</a>
+      </div>
+    </div>
+  </header>
+
+  <section id="research">
+    <h2>Research Interests</h2>
+    <div class="interests">
+      <div class="card">
+        <h3>Multiphase flow &amp; phase change in porous media</h3>
+        <p>Melt infiltration, interfacial wetting dynamics, solidification and remelting.</p>
+      </div>
+      <div class="card">
+        <h3>Extreme thermal safety</h3>
+        <p>Severe-accident thermal hydraulics, melt–coolant interaction, debris-bed formation and vessel cooling.</p>
+      </div>
+      <div class="card">
+        <h3>Melt-infiltration manufacturing &amp; thermal management</h3>
+        <p>Reactive melt infiltration (RMI) of ceramic matrix composites; phase-change thermal management under high heat flux.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="experience">
+    <h2>Academic Appointments</h2>
+    <div class="entry">
+      <div class="title">Assistant Professor, Liaoning University of Technology, Jinzhou, China</div>
+      <div class="when">Oct 2025 – Present</div>
+      <div class="sub">Department of Building Environment and Energy Engineering</div>
+      <ul>
+        <li><strong>Research:</strong> PI of a project on melt-infiltration forming of CMCs; pore evolution and coupled multiphase heat and mass transfer during reactive melt infiltration; developing a 3D numerical model of melt infiltration in porous media.</li>
+        <li><strong>Teaching:</strong> undergraduate courses in Building Environment and Energy Engineering.</li>
+      </ul>
+    </div>
+
+    <h2>Education</h2>
+    <div class="entry">
+      <div class="title">Ph.D. in Physics, KTH Royal Institute of Technology, Stockholm, Sweden</div>
+      <div class="when">Oct 2020 – Jul 2025</div>
+      <ul>
+        <li>Thesis: <em>Experimental Study and Simulation of Metallic Melt Infiltration into Porous Media</em></li>
+        <li>Supervisors: Prof. Sevostian Bechta and Prof. Weimin Ma</li>
+      </ul>
+    </div>
+    <div class="entry">
+      <div class="title">M.Eng. in Hydraulics and River Dynamics, Harbin Institute of Technology, China</div>
+      <div class="when">Sep 2017 – Jun 2020</div>
+      <ul>
+        <li>Thesis: <em>Influence of Viscoelastic Composite Pipeline Characteristics on Hydraulic Transient Dynamics</em></li>
+        <li>Supervisor: Prof. Yuebin Wu</li>
+      </ul>
+    </div>
+    <div class="entry">
+      <div class="title">B.Eng. in HVAC Engineering, Liaoning University of Technology, China</div>
+      <div class="when">Sep 2013 – Jun 2017</div>
+    </div>
+
+    <h2>Research Experience</h2>
+    <div class="entry">
+      <div class="title">Doctoral Researcher, Division of Nuclear Science and Engineering, KTH</div>
+      <div class="when">Oct 2020 – Jul 2025</div>
+      <div class="sub">APRI (Accident Phenomena of Risk Importance) Severe-Accident Research Programme, Swedish Radiation Safety Authority (SSM)</div>
+      <ul>
+        <li><strong>REMCOD (project lead):</strong> designed and built a high-temperature visualisation facility for metallic melt infiltration; clarified how particle-surface wettability and pore topology control infiltration depth; developed and calibrated a phase-change infiltration numerical model [J1–J5, C1].</li>
+        <li><strong>DEFOR (main contributor):</strong> experiments on underwater jet fragmentation, quenching, solidification and debris-bed formation of high-temperature Fe–Sn melt simulant [J6].</li>
+        <li><strong>SIMECO / PULiMS / SPAYCOR (key participant):</strong> experimental design and data analysis for natural-convection heat transfer of a melt pool in the reactor pressure vessel lower head, underwater melt spreading (up to 1500&nbsp;°C), and upward-facing multi-nozzle spray cooling for vessel external cooling [J7].</li>
+      </ul>
+    </div>
+    <div class="entry">
+      <div class="title">Collaborative computational projects, KTH</div>
+      <div class="when">Jan 2021 – Jun 2025</div>
+      <ul>
+        <li>CFD analysis of melt spreading relevant to fuel–coolant interaction; benchmarked a COMSOL melt-infiltration model against the Moving Particle Semi-implicit (MPS) method.</li>
+        <li>Scalability of COMSOL on the Dardel HPC cluster towards large-scale simulation of melt infiltration; explored GPU-based CFD.</li>
+      </ul>
+    </div>
+    <div class="entry">
+      <div class="title">Research Assistant, Harbin Institute of Technology</div>
+      <div class="when">Jan 2018 – Jun 2020</div>
+      <ul>
+        <li>Upgraded viscoelastic-pipeline and gas–liquid two-phase transient-flow test rigs; responsible for high-frequency dynamic pressure acquisition, water-hammer feature extraction and transient-dynamics modelling (two NSFC projects).</li>
+      </ul>
+    </div>
+
+    <h2>Grants and Research Projects</h2>
+    <ul class="plain">
+      <li><strong>PI</strong>, <em>Melt-infiltration forming mechanisms of ceramic matrix composites and meso–macro multiscale modelling</em>. <span class="when">2025 –</span></li>
+      <li>Key participant, APRI – Accident Phenomena of Risk Importance, Swedish Radiation Safety Authority (SSM). <span class="when">2020 – 2025</span></li>
+      <li>Participant (ranked 5th), National Natural Science Foundation of China (General Program): gas–liquid two-phase transient-flow test rig and pressure-wave detection. <span class="when">2021 – 2023</span></li>
+      <li>Participant (ranked 5th), NSFC (Young Scientists Fund): viscoelastic-pipeline transient-flow test system and pressure-wave characterisation. <span class="when">2019 – 2021</span></li>
+    </ul>
+  </section>
+
+  <section id="publications" class="pubs">
+    <h2>Publications</h2>
+    <h3>Journal Articles</h3>
+
+    <div class="pub"><div class="id">J1</div><div>
+      <div class="ttl">A numerical model for melt infiltration with phase change using a coupled Level-Set and Brinkman method</div>
+      <div class="meta"><span class="me">L. Chen</span>, A. Komlev, W. Zhao, D. Fang, Y. Xiang, W. Ma, S. Bechta. <em>Experimental and Computational Multiphase Flow</em>, 2026. <a href="https://doi.org/10.1007/s42757-026-0291-4" target="_blank" rel="noopener">doi:10.1007/s42757-026-0291-4</a></div>
+    </div></div>
+
+    <div class="pub"><div class="id">J2</div><div>
+      <div class="ttl">Microscopic insights into the effect of surface wettability on melt infiltration in porous media: Experimental and simulation studies</div>
+      <div class="meta"><span class="me">L. Chen</span>, D. Fang, W. Villanueva, W. Zhao, Y. Xiang, A. Komlev, W. Ma. <em>Physics of Fluids</em>, 2026. <a href="https://doi.org/10.1063/5.0308322" target="_blank" rel="noopener">doi:10.1063/5.0308322</a></div>
+    </div></div>
+
+    <div class="pub"><div class="id">J3</div><div>
+      <div class="ttl">An experimental study on the impact of particle surface wettability on melt infiltration in particulate beds</div>
+      <div class="meta"><span class="me">L. Chen</span>, A. Komlev, W. Ma, S. Bechta, W. Villanueva, B. V. Rangavittal, B. Glaser, S. M. Hoseyni. <em>Annals of Nuclear Energy</em>, 206, 110664, 2024. <a href="https://doi.org/10.1016/j.anucene.2024.110664" target="_blank" rel="noopener">doi:10.1016/j.anucene.2024.110664</a></div>
+    </div></div>
+
+    <div class="pub"><div class="id">J4</div><div>
+      <div class="ttl">Modeling melt relocation with solidification and remelting using a coupled level-set and enthalpy-porosity method</div>
+      <div class="meta"><span class="me">L. Chen</span>, Y. Xiang, L. Zhao, D. Fang, W. Villanueva, A. Komlev, W. Ma, S. Bechta. <em>Journal of Materials Research and Technology</em>, 33, 9888–9897, 2024. <a href="https://doi.org/10.1016/j.jmrt.2024.12.025" target="_blank" rel="noopener">doi:10.1016/j.jmrt.2024.12.025</a></div>
+    </div></div>
+
+    <div class="pub"><div class="id">J5</div><div>
+      <div class="ttl">A numerical study on metallic melt infiltration in porous media and the effect of solidification</div>
+      <div class="meta"><span class="me">L. Chen</span>, Y. Xiang, D. Fang, W. Ma. <em>Nuclear Engineering and Design</em>, 429, 113687, 2024. <a href="https://doi.org/10.1016/j.nucengdes.2024.113687" target="_blank" rel="noopener">doi:10.1016/j.nucengdes.2024.113687</a></div>
+    </div></div>
+
+    <div class="pub"><div class="id">J6</div><div>
+      <div class="ttl">A scoping investigation on debris bed formation with high-temperature melt simulant Fe–Sn</div>
+      <div class="meta">Y. Xiang, D. Fang, A. Komlev, Y. Deng, <span class="me">L. Chen</span>, W. Ma. <em>Applied Thermal Engineering</em>, 257, 124405, 2024. <a href="https://doi.org/10.1016/j.applthermaleng.2024.124405" target="_blank" rel="noopener">doi:10.1016/j.applthermaleng.2024.124405</a></div>
+    </div></div>
+
+    <div class="pub"><div class="id">J7</div><div>
+      <div class="ttl">Experimental studies on upward-facing multi-nozzle spray cooling for external cooling of reactor pressure vessels with a four-nozzle system</div>
+      <div class="meta">D. Fang, Y. Xiang, L. Zhao, <span class="me">L. Chen</span>, W. Ma. <em>International Communications in Heat and Mass Transfer</em>, 166, 109198, 2025. <a href="https://doi.org/10.1016/j.icheatmasstransfer.2025.109198" target="_blank" rel="noopener">doi:10.1016/j.icheatmasstransfer.2025.109198</a></div>
+    </div></div>
+
+    <div class="pub"><div class="id">J8</div><div>
+      <div class="ttl">Coupling quasi-two-dimensional friction model and discrete vapor cavity model for simulation of transient cavitating flows in pipeline systems</div>
+      <div class="meta">Q. Sun, Y. Wu, Y. Xu, <span class="me">L. Chen</span>, T. U. Jang. <em>Mathematical Problems in Engineering</em>, 2020, 1–12. <a href="https://doi.org/10.1155/2020/8089308" target="_blank" rel="noopener">doi:10.1155/2020/8089308</a></div>
+    </div></div>
+
+    <h3>Conference Papers</h3>
+    <div class="pub"><div class="id">C1</div><div>
+      <div class="ttl">A numerical study of melt penetration into a particulate bed</div>
+      <div class="meta"><span class="me">L. Chen</span>, A. Komlev, W. Ma, S. Bechta. <em>20th International Topical Meeting on Nuclear Reactor Thermal Hydraulics (NURETH-20)</em>, Washington, D.C., USA, 2023.</div>
+    </div></div>
+
+    <h3>Patents</h3>
+    <ul class="plain">
+      <li>Cold-energy recovery system for small-scale LNG vaporization stations. Chinese Utility Model Patent ZL 2018 2 0429838.6.</li>
+    </ul>
+
+    <h3>Conferences and Presentations</h3>
+    <ul class="plain">
+      <li>Chinese Society of Engineering Thermophysics (CSET) Conference on Heat and Mass Transfer, China, 2026.</li>
+      <li>53rd–60th Meetings of the Research Project “Melt–Structure–Water Interactions (MSWI) during Severe Accidents”, Stockholm, Sweden, 2021–2025 (oral presentations).</li>
+      <li>20th International Topical Meeting on Nuclear Reactor Thermal Hydraulics (NURETH-20), Washington, D.C., USA, 2023 (paper C1).</li>
+      <li>11th International Conference on Multiphase Flow (ICMF 2023), Kobe, Japan, 2023.</li>
+      <li>11th International Symposium on Heating, Ventilation and Air Conditioning (ISHVAC 2019), Harbin, China, 2019.</li>
+      <li>1st International Joint Conference on Water Distribution Systems Analysis and Computing and Control in the Water Industry (WDSA/CCWI 2018), Kingston, Canada, 2018.</li>
+    </ul>
+  </section>
+
+  <section id="teaching">
+    <div class="two">
+      <div>
+        <h2>Teaching and Supervision</h2>
+        <p style="margin:0 0 8px"><strong>Liaoning University of Technology</strong> <span style="color:var(--muted);font-size:14px">· 2025 – Present</span></p>
+        <ul class="plain">
+          <li>Instructor, <em>Fluid Transmission and Distribution Networks</em> (core course), including the associated course design project.</li>
+          <li>Instructor, <em>Heat Transfer</em>; <em>Heating and Cooling Sources for Buildings</em>.</li>
+          <li>Lectures in <em>Frontiers of the Discipline</em>: TPMS porous metamaterials; spacecraft thermal control.</li>
+          <li>Supervisor of master thesis projects.</li>
+        </ul>
+      </div>
+      <div>
+        <h2>Honors and Awards</h2>
+        <ul class="plain">
+          <li>China Scholarship Council (CSC)–KTH Doctoral Scholarship <span class="when">· 2020 – 2024</span></li>
+          <li>Stiftelsen Erik Petersohns Minne Scholarship, Sweden <span class="when">· 2023</span></li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section id="service">
+    <div class="two">
+      <div>
+        <h2>Professional Service</h2>
+        <ul class="plain">
+          <li><strong>Youth Editorial Board Member:</strong> <em>Thermal Functional Materials</em>; <em>Power and Energy Future</em>.</li>
+          <li><strong>Journal reviewer:</strong> <em>Physics of Fluids</em>; <em>Nuclear Engineering and Design</em>; <em>Journal of Alloys and Compounds</em>; <em>Engineering Applications of Artificial Intelligence</em>.</li>
+          <li><strong>Conference organisation:</strong> Conference coordinator, 11th European Review Meeting on Severe Accident Research (ERMSAR 2024), Stockholm, 2024.</li>
+          <li><strong>Memberships:</strong> Chinese Society of Engineering Thermophysics (CSET); American Nuclear Society (ANS).</li>
+        </ul>
+      </div>
+      <div>
+        <h2>Skills</h2>
+        <div class="tags"><span>COMSOL Multiphysics</span><span>ANSYS Fluent (UDF)</span><span>OpenFOAM</span><span>Python</span><span>MATLAB</span><span>C++</span><span>Linux HPC</span><span>GPU computing</span></div>
+        <dl class="skills">
+          <dt>Experimental</dt>
+          <dd>Design and integration of high-temperature melt facilities (heating, temperature control, visualisation); transient high-temperature, high-frequency dynamic-pressure and multiphase-flow measurement and signal processing.</dd>
+          <dt>Simulation</dt>
+          <dd>Custom coupled solvers for Level-Set interface tracking, Brinkman porous-media flow and enthalpy–porosity phase change.</dd>
+          <dt>Programming</dt>
+          <dd>Python (parametric 3D porous-structure generation, automated post-processing), MATLAB, C++; PDC Dardel HPC.</dd>
+          <dt>Languages</dt>
+          <dd>Chinese (native), English (fluent).</dd>
+        </dl>
+        <p style="color:var(--muted);font-size:14px">References available on request.</p>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>© 2026 Liang Chen · Last updated December 2026</footer>
+</body>
+</html>
